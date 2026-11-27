@@ -1,5 +1,30 @@
 return {
 	{
+		"blink.cmp",
+		event = "DeferredUIEnter",
+		after = function()
+			---@type blink.cmp.Config
+			local opts = {
+				keymap = {
+					preset = "enter",
+				},
+
+				completion = {
+					documentation = { auto_show = true, auto_show_delay_ms = 300 },
+					ghost_text = { enabled = true },
+				},
+
+				sources = {
+					default = { "lsp", "path", "snippets", "buffer" },
+				},
+
+				signature = { enabled = true },
+			}
+
+			require("blink.cmp").setup(opts)
+		end,
+	},
+	{
 		"conform.nvim",
 		event = "BufWritePre",
 		cmd = "ConformInfo",

@@ -46,6 +46,7 @@ wrapNeovim {
 
   optPlugins = with pkgs.vimPlugins; [
     # keep-sorted start
+    blink-cmp
     bufferline-nvim
     catppuccin-nvim
     conform-nvim
