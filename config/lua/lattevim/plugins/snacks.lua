@@ -15,6 +15,14 @@ return {
 				explorer = { enabled = true },
 				indent = { enabled = true },
 				notifier = { enabled = true },
+				statuscolumn = {
+					enabled = true,
+					left = { "mark", "sign" },
+					fold = { "fold", "git" },
+					folds = { open = false, git_hl = false },
+					git = { patterns = { "GitSign", "MiniDiff" } },
+					refresh = 50,
+				},
 				dashboard = {
 					enabled = true,
 					preset = {

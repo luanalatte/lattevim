@@ -50,6 +50,8 @@ wrapNeovim {
     bufferline-nvim
     catppuccin-nvim
     conform-nvim
+    gitsigns-nvim
+    lazydev-nvim
     lualine-nvim
     mini-icons
     mini-pairs

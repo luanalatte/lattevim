@@ -13,7 +13,12 @@ return {
 				},
 				term_colors = false,
 				integrations = {
-					snacks = { enabled = true },
+					-- keep-sorted start
+					gitsigns = true,
+					noice = true,
+					snacks = true,
+					which_key = true,
+					-- keep-sorted end
 				},
 			}
 

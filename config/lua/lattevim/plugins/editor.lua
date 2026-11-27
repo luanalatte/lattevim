@@ -1,87 +1,9 @@
 return {
 	{
-		"blink.cmp",
+		"mini.pairs",
 		event = "DeferredUIEnter",
 		after = function()
-			---@type blink.cmp.Config
 			local opts = {
-				keymap = {
-					preset = "enter",
-				},
-
-				completion = {
-					documentation = { auto_show = true, auto_show_delay_ms = 300 },
-					ghost_text = { enabled = true },
-				},
-
-				sources = {
-					default = { "lsp", "path", "snippets", "buffer" },
-				},
-
-				signature = { enabled = true },
-			}
-
-			require("blink.cmp").setup(opts)
-		end,
-	},
-	{
-		"conform.nvim",
-		event = "BufWritePre",
-		cmd = "ConformInfo",
-		keys = {
-			{
-				"<leader>cf",
-				function()
-					require("conform").format()
-				end,
-				desc = "Format",
-			},
-		},
-		after = function()
-			local langs = require("lattevim.langs")
-
-			require("conform").setup({
-				default_format_opts = {
-					timeout_ms = 500,
-					async = true,
-					lsp_format = "fallback",
-				},
-				formatters = {
-					["keep-sorted"] = {
-						command = "keep-sorted",
-						stdin = true,
-						args = { "-" },
-					},
-				},
-				formatters_by_ft = vim.tbl_deep_extend(
-					"force",
-					langs.formatters_by_ft(),
-					{ ["*"] = { "keep-sorted" } }
-				),
-				format_on_save = {},
-			})
-		end,
-	},
-	{
-		"nvim-lint",
-		event = { "BufReadPost", "BufWritePost" },
-		after = function()
-			local lint = require("lint")
-			lint.linters_by_ft = require("lattevim.langs").linters_by_ft()
-
-			vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
-				group = vim.api.nvim_create_augroup("lattevim.lint", { clear = true }),
-				callback = function()
-					lint.try_lint()
-				end,
-			})
-		end,
-	},
-	{
-		"mini.pairs",
-		event = "InsertEnter",
-		after = function()
-			require("mini.pairs").setup({
 				modes = { insert = true, command = true, terminal = false },
 				-- skip autopair when next character is one of these
 				skip_next = [=[[%w%%%'%[%"%.%`%$]]=],
@@ -90,7 +12,48 @@ return {
 				-- skip autopair when next character is closing pair
 				-- and there are more closing pairs than opening pairs
 				skip_unbalanced = true,
-			})
+				-- better deal with markdown code blocks
+				markdown = true,
+			}
+
+			local pairs = require("mini.pairs")
+			pairs.setup(opts)
+
+			local open = pairs.open
+			---@diagnostic disable-next-line: duplicate-set-field
+			pairs.open = function(pair, neigh_pattern)
+				if vim.fn.getcmdline() ~= "" then
+					return open(pair, neigh_pattern)
+				end
+				local o, c = pair:sub(1, 1), pair:sub(2, 2)
+				local line = vim.api.nvim_get_current_line()
+				local cursor = vim.api.nvim_win_get_cursor(0)
+				local next = line:sub(cursor[2] + 1, cursor[2] + 1)
+				local before = line:sub(1, cursor[2])
+				if opts.markdown and o == "`" and vim.bo.filetype == "markdown" and before:match("^%s*``") then
+					return "`\n```" .. vim.api.nvim_replace_termcodes("<up>", true, true, true)
+				end
+				if opts.skip_next and next ~= "" and next:match(opts.skip_next) then
+					return o
+				end
+				if opts.skip_ts and #opts.skip_ts > 0 then
+					local ok, captures =
+						pcall(vim.treesitter.get_captures_at_pos, 0, cursor[1] - 1, math.max(cursor[2] - 1, 0))
+					for _, capture in ipairs(ok and captures or {}) do
+						if vim.tbl_contains(opts.skip_ts, capture.capture) then
+							return o
+						end
+					end
+				end
+				if opts.skip_unbalanced and next == c and c ~= o then
+					local _, count_open = line:gsub(vim.pesc(pair:sub(1, 1)), "")
+					local _, count_close = line:gsub(vim.pesc(pair:sub(2, 2)), "")
+					if count_close > count_open then
+						return o
+					end
+				end
+				return open(pair, neigh_pattern)
+			end
 		end,
 	},
 }
