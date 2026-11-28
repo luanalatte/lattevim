@@ -9,6 +9,10 @@ vim.opt.number = true
 vim.opt.relativenumber = false
 vim.opt.signcolumn = "yes"
 
+-- text
+vim.opt.wrap = false
+vim.opt.spell = false
+
 -- indentation
 vim.opt.shiftwidth = 2
 vim.opt.softtabstop = 2

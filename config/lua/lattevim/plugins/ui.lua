@@ -124,6 +124,7 @@ return {
 					{ "z", group = "fold" },
 					-- better descriptions
 					{ "gx", desc = "Open with system app" },
+					{ "K", desc = "LSP Hover" },
 				},
 			})
 		end,

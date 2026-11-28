@@ -19,7 +19,7 @@ vim.diagnostic.config({
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("lattevim.lsp-attach", { clear = true }),
 	callback = function(ev)
-		vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
 
 		local function map(lhs, rhs, desc, mode)
 			vim.keymap.set(mode or "n", lhs, rhs, { buffer = ev.buf, desc = desc })
@@ -39,6 +39,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		map("<leader>ca", vim.lsp.buf.code_action, "Code action", { "n", "x" })
 		map("<leader>cr", vim.lsp.buf.rename, "Rename")
+
+    if client and client:supports_method("textDocument/inlayHint") then
+			vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
+		end
 	end,
 })
 
