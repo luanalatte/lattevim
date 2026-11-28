@@ -51,8 +51,15 @@ return {
 	},
 	{
 		"lualine.nvim",
-		lazy = false,
+		event = "DeferredUIEnter",
 		after = function()
+			local function lsp_names()
+				local names = vim.tbl_map(function(c)
+					return c.name
+				end, vim.lsp.get_clients({ bufnr = 0 }))
+				return #names > 0 and (" " .. table.concat(names, ",")) or ""
+			end
+
 			require("lualine").setup({
 				options = {
 					globalstatus = vim.o.laststatus == 3,
@@ -61,9 +68,37 @@ return {
 					disabled_filetypes = { statusline = { "snacks_dashboard" } },
 				},
 				sections = {
-					lualine_c = {},
-					lualine_x = { "filetype" },
-					lualine_y = {},
+					lualine_a = { "mode" },
+					lualine_b = { "branch" },
+					lualine_c = {
+						{ "filetype", icon_only = true, separator = "", padding = { left = 1, right = 0 } },
+						{ "filename", path = 1, symbols = { modified = "●", readonly = "" } },
+					},
+					lualine_x = {
+						lsp_names,
+					},
+					lualine_y = {
+						{
+							"diagnostics",
+							symbols = {
+								error = "\u{f057} ",
+								warn = "\u{f071} ",
+								info = "\u{f05a} ",
+								hint = "\u{f0335} ",
+							},
+						},
+
+						{
+							"diff",
+							source = function()
+								local d = vim.b.gitsigns_status_dict
+								if d then
+									return { added = d.added, modified = d.changed, removed = d.removed }
+								end
+							end,
+						},
+					},
+					lualine_z = { "location" },
 				},
 			})
 		end,
