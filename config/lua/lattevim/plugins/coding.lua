@@ -125,7 +125,13 @@ return {
 					langs.formatters_by_ft(),
 					{ ["*"] = { "keep-sorted" } }
 				),
-				format_on_save = {},
+				format_on_save = function(buf)
+					if not require("lattevim.config.format").enabled(buf) then
+						return
+					end
+
+					return { timeout_ms = 3000 }
+				end,
 			})
 		end,
 		keys = {

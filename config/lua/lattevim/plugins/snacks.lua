@@ -129,6 +129,32 @@ return {
 					set = sessions.set_active,
 				})
 				:map("<leader>qd")
+
+			local format = require("lattevim.config.format")
+
+			Snacks.toggle
+				.new({
+					name = "Autoformat (global)",
+					get = function()
+						return vim.g.autoformat ~= false
+					end,
+					set = function(state)
+						vim.g.autoformat = state
+					end,
+				})
+				:map("<leader>uf")
+
+			Snacks.toggle
+				.new({
+					name = "Autoformat (buffer)",
+					get = function()
+						return format.enabled(0)
+					end,
+					set = function(state)
+						vim.b.autoformat = state
+					end,
+				})
+				:map("<leader>uF")
 		end,
 	},
 }
