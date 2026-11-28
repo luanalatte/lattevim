@@ -42,7 +42,14 @@ return {
 								desc = "Recent Files",
 								action = ":lua Snacks.dashboard.pick('oldfiles')",
 							},
-							-- { icon = " ", key = "s", desc = "Restore Session", section = "session" },
+							{
+								icon = " ",
+								key = "s",
+								desc = "Restore Session",
+								action = function()
+									require("lattevim.config.sessions").restore()
+								end,
+							},
 							{ icon = " ", key = "q", desc = "Quit", action = ":qa" },
 						},
 					},
@@ -112,6 +119,16 @@ return {
 			Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")
 			Snacks.toggle.option("relativenumber", { name = "Relative Number" }):map("<leader>uL")
 			Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
+
+			local sessions = require("lattevim.config.sessions")
+
+			Snacks.toggle
+				.new({
+					name = "Session autosave",
+					get = sessions.is_active,
+					set = sessions.set_active,
+				})
+				:map("<leader>qd")
 		end,
 	},
 }

@@ -133,7 +133,7 @@ return {
 					{ "<leader>gh", group = "hunks" },
 					{ "<leader>s", group = "search" },
 					{ "<leader>u", group = "ui" },
-					{ "<leader>q", group = "quit/session" },
+					{ "<leader>q", group = "session/quit" },
 					{ "<leader>w", group = "windows" },
 					{ "[", group = "prev" },
 					{ "]", group = "next" },
