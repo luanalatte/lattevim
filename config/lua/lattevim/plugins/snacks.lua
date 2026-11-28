@@ -101,6 +101,8 @@ return {
 			-- Git
 			map("<leader>gs", Snacks.picker.git_status, "Status")
 			map("<leader>gd", Snacks.picker.git_diff, "Diff (hunks)")
+			map("<leader>gb", Snacks.git.blame_line, "Blame line")
+			map("<leader>gB", Snacks.gitbrowse.open, "Browse on remote", { "n", "x" })
 
 			-- Buffers
 			map("<leader>bd", Snacks.bufdelete.delete, "Delete Buffer")

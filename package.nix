@@ -55,6 +55,7 @@ wrapNeovim {
     lualine-nvim
     mini-icons
     mini-pairs
+    mini-surround
     nvim-lint
     snacks-nvim
     which-key-nvim
@@ -66,6 +67,7 @@ wrapNeovim {
     wl-clipboard
     ripgrep # required by snacks
     fd # required by snacks
+    git # snacks git pickers and gitsigns
 
     # nix
     nixd

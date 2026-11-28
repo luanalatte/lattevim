@@ -16,17 +16,22 @@ return {
 		"bufferline.nvim",
 		event = "DeferredUIEnter",
 		keys = {
-			{ "<leader>bp", "<Cmd>BufferLineTogglePin<CR>", desc = "Toggle Pin" },
-			{ "<leader>bP", "<Cmd>BufferLineGroupClose ungrouped<CR>", desc = "Delete Non-Pinned Buffers" },
-			{ "<leader>br", "<Cmd>BufferLineCloseRight<CR>", desc = "Delete Buffers to the Right" },
-			{ "<leader>bl", "<Cmd>BufferLineCloseLeft<CR>", desc = "Delete Buffers to the Left" },
-			{ "<S-h>", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev Buffer" },
-			{ "<S-l>", "<cmd>BufferLineCycleNext<cr>", desc = "Next Buffer" },
-			{ "[b", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev Buffer" },
-			{ "]b", "<cmd>BufferLineCycleNext<cr>", desc = "Next Buffer" },
-			{ "[B", "<cmd>BufferLineMovePrev<cr>", desc = "Move buffer prev" },
-			{ "]B", "<cmd>BufferLineMoveNext<cr>", desc = "Move buffer next" },
-			{ "<leader>bj", "<cmd>BufferLinePick<cr>", desc = "Pick Buffer" },
+			{ "<leader>bp", "<Cmd>BufferLineTogglePin<CR>", desc = "Toggle pin" },
+			{ "<leader>bP", "<Cmd>BufferLineGroupClose ungrouped<CR>", desc = "Delete non-pinned" },
+			{ "<leader>br", "<Cmd>BufferLineCloseRight<CR>", desc = "Delete buffers to the right" },
+			{ "<leader>bl", "<Cmd>BufferLineCloseLeft<CR>", desc = "Delete buffers to the left" },
+
+			{ "<S-h>", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev buffer" },
+			{ "<S-l>", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
+			{ "[b", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev buffer" },
+			{ "]b", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
+
+			{ "<leader>bL", "<cmd>BufferLineMovePrev<cr>", desc = "Move buffer left" },
+			{ "<leader>bR", "<cmd>BufferLineMoveNext<cr>", desc = "Move buffer right" },
+			{ "[B", "<cmd>BufferLineMovePrev<cr>", desc = "Move buffer left" },
+			{ "]B", "<cmd>BufferLineMoveNext<cr>", desc = "Move buffer right" },
+
+			{ "<leader>bb", "<cmd>BufferLinePick<cr>", desc = "Pick buffer" },
 		},
 		after = function()
 			local showtabline = vim.opt.showtabline
@@ -41,8 +46,19 @@ return {
 					middle_mouse_command = "bdelete! %d",
 					show_buffer_close_icons = false,
 					diagnostics = "nvim_lsp",
+					-- diagnostics_indicator = function(_, _, diag)
+					-- 	local icons = { error = "\u{f057} ", warning = "\u{f071} " }
+					-- 	local out = {}
+					-- 	for kind, icon in pairs(icons) do
+					-- 		if diag[kind] then
+					-- 			out[#out + 1] = icon .. diag[kind]
+					-- 		end
+					-- 	end
+					-- 	return table.concat(out, " ")
+					-- end,
 					always_show_bufferline = true,
 					offsets = { { filetype = "snacks_layout_box" } },
+					highlights = require("catppuccin.special.bufferline").get_theme({}),
 				},
 			})
 
@@ -114,6 +130,7 @@ return {
 					{ "<leader>c", group = "code" },
 					{ "<leader>f", group = "file/find" },
 					{ "<leader>g", group = "git" },
+					{ "<leader>gh", group = "hunks" },
 					{ "<leader>s", group = "search" },
 					{ "<leader>u", group = "ui" },
 					{ "<leader>q", group = "quit/session" },
@@ -137,28 +154,5 @@ return {
 				desc = "Buffer Keymaps",
 			},
 		},
-	},
-	{
-		"gitsigns.nvim",
-		event = { "BufReadPre", "BufNewFile" },
-		after = function()
-			require("gitsigns").setup({
-				signs = {
-					add = { text = "▎" },
-					change = { text = "▎" },
-					delete = { text = "" },
-					topdelete = { text = "" },
-					changedelete = { text = "▎" },
-					untracked = { text = "▎" },
-				},
-				signs_staged = {
-					add = { text = "▎" },
-					change = { text = "▎" },
-					delete = { text = "" },
-					topdelete = { text = "" },
-					changedelete = { text = "▎" },
-				},
-			})
-		end,
 	},
 }
