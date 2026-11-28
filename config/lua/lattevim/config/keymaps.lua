@@ -60,14 +60,14 @@ map("v", "<A-Down>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { de
 map("v", "<A-Up>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move Up" })
 
 -- Clear search on escape
--- map({ "n", "i", "s" }, "<esc>", function()
--- 	vim.cmd("noh")
--- 	return "<esc>"
--- end, { desc = "Escape and Clear hlsearch" })
+map({ "i", "n", "s" }, "<esc>", function()
+	vim.cmd("noh")
+	return "<esc>"
+end, { expr = true, desc = "Escape and clear hlsearch" })
 
 -- Easier Indenting
-map({ "n" }, "<", "<<", { desc = "Indent left" })
-map({ "n" }, ">", ">>", { desc = "Indent right" })
+map("n", "<", "<<", { desc = "Indent left" })
+map("n", ">", ">>", { desc = "Indent right" })
 map("x", "<", "<gv", { desc = "Indent left" })
 map("x", ">", ">gv", { desc = "Indent right" })
 
