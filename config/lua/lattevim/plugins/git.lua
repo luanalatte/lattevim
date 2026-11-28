@@ -51,10 +51,10 @@ return {
 					end, "First hunk")
 
 					-- actions
-					map("<leader>gS", gs.stage_hunk, "Stage hunk", { "n", "x" })
-					map("<leader>gR", gs.reset_hunk, "Reset hunk", { "n", "x" })
-					map("<leader>gbS", gs.stage_buffer, "Stage buffer")
-					map("<leader>gbR", gs.reset_buffer, "Reset buffer")
+					map("<leader>gs", gs.stage_hunk, "Stage hunk", { "n", "x" })
+					map("<leader>gr", gs.reset_hunk, "Reset hunk", { "n", "x" })
+					map("<leader>gS", gs.stage_buffer, "Stage buffer")
+					map("<leader>gR", gs.reset_buffer, "Reset buffer")
 				end,
 			})
 		end,

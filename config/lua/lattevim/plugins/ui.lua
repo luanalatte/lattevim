@@ -97,10 +97,10 @@ return {
 						{
 							"diagnostics",
 							symbols = {
-								error = "\u{f057} ",
-								warn = "\u{f071} ",
-								info = "\u{f05a} ",
-								hint = "\u{f0335} ",
+								error = " ",
+								warn = " ",
+								info = "󰌵 ",
+								hint = " ",
 							},
 						},
 
@@ -133,7 +133,7 @@ return {
 					{ "<leader>gh", group = "hunks" },
 					{ "<leader>s", group = "search" },
 					{ "<leader>u", group = "ui" },
-					{ "<leader>q", group = "session/quit" },
+					{ "<leader>q", group = "quit/session" },
 					{ "<leader>w", group = "windows" },
 					{ "[", group = "prev" },
 					{ "]", group = "next" },
@@ -141,7 +141,18 @@ return {
 					{ "z", group = "fold" },
 					-- better descriptions
 					{ "gx", desc = "Open with system app" },
-					{ "K", desc = "LSP Hover" },
+					{ "K", desc = "Hover" },
+				},
+				icons = {
+					rules = {
+						{ pattern = "find", icon = "", color = "green" },
+						{ pattern = "search", icon = "", color = "green" },
+						{ pattern = "recent", icon = "" },
+						{ pattern = "error", icon = "", color = "red" },
+						{ pattern = "warning", icon = "", color = "yellow" },
+						{ pattern = "grep", icon = "󰈞", color = "green" },
+						{ pattern = "command history", icon = "", color = "azure" },
+					},
 				},
 			})
 		end,

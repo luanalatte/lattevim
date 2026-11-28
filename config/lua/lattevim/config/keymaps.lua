@@ -5,26 +5,27 @@ vim.g.maplocalleader = "\\"
 local map = vim.keymap.set
 
 -- Buffers
-map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
-map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
-map("n", "[b", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
-map("n", "]b", "<cmd>bnext<cr>", { desc = "Next Buffer" })
--- Delete buffer and delete other buffers are handled by Snacks
+-- Cycling buffers is handled by bufferline
+-- Deleting buffers is handled by Snacks
+-- map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
+-- map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
+-- map("n", "[b", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
+-- map("n", "]b", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 
 -- Windows
-map("n", "<leader>ws", "<C-W>s", { desc = "Split Window", remap = true })
-map("n", "<leader>wv", "<C-W>v", { desc = "Split Window Vertically", remap = true })
-map("n", "<leader>wd", "<C-W>c", { desc = "Delete Window", remap = true })
+map("n", "<leader>ws", "<C-W>s", { desc = "Split window" })
+map("n", "<leader>wv", "<C-W>v", { desc = "Split window Vertically" })
+map("n", "<leader>wd", "<C-W>c", { desc = "Delete window" })
 
--- Move to window using the <ctrl> hjkl or arrow keys
-map("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window", remap = true })
-map("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
-map("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
-map("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window", remap = true })
-map("n", "<C-Left>", "<C-w>h", { desc = "Go to Left Window", remap = true })
-map("n", "<C-Down>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
-map("n", "<C-Up>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
-map("n", "<C-Right>", "<C-w>l", { desc = "Go to Right Window", remap = true })
+-- Move to window using <ctrl> hjkl or arrow keys
+map("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window" })
+map("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window" })
+map("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window" })
+map("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window" })
+map("n", "<C-Left>", "<C-w>h", { desc = "Go to Left Window" })
+map("n", "<C-Down>", "<C-w>j", { desc = "Go to Lower Window" })
+map("n", "<C-Up>", "<C-w>k", { desc = "Go to Upper Window" })
+map("n", "<C-Right>", "<C-w>l", { desc = "Go to Right Window" })
 
 -- Resize window using <ctrl> <shift> hjkl or arrow keys
 map("n", "<C-S-k>", "<cmd>resize +2<cr>", { desc = "Increase Window Height" })
@@ -37,9 +38,9 @@ map("n", "<C-S-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease Window 
 map("n", "<C-S-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase Window Width" })
 
 -- File
-map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
-map("n", "<C-s>", "<cmd>w<cr>", { desc = "Save File" })
-map({ "i", "x", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
+map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New file" })
+map("n", "<C-s>", "<cmd>w<cr>", { desc = "Save file" })
+map({ "i", "v" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save file" })
 
 -- Session
 map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit all" })
@@ -64,13 +65,15 @@ map("v", "<A-Up>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", 
 -- 	return "<esc>"
 -- end, { desc = "Escape and Clear hlsearch" })
 
--- Better Indenting
-map({ "n", "x" }, "<", "<gv")
-map({ "n", "x" }, ">", ">gv")
+-- Easier Indenting
+map({ "n" }, "<", "<<", { desc = "Indent left" })
+map({ "n" }, ">", ">>", { desc = "Indent right" })
+map("x", "<", "<gv", { desc = "Indent left" })
+map("x", ">", ">gv", { desc = "Indent right" })
 
 -- Commenting
-map({ "n", "i" }, "<C-/>", "<cmd>normal gcc<cr>", { desc = "Toggle Comment" })
-map("v", "<C-/>", "<cmd>normal gc<cr>", { desc = "Toggle Comment" })
+map({ "n", "i" }, "<C-/>", "<cmd>normal gcc<cr>", { desc = "Toggle comment" })
+map("v", "<C-/>", "<cmd>normal gc<cr>", { desc = "Toggle comment" })
 
 -- Code Diagnostics
 local diagnostic_goto = function(next, severity)

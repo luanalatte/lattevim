@@ -14,6 +14,7 @@ return {
 	{
 		"blink.cmp",
 		event = { "InsertEnter", "CmdlineEnter" },
+		priority = 60, -- Make it load before mini.pairs so <cr> maps to mini.pairs properly
 		after = function()
 			require("blink.cmp").setup({
 				keymap = { preset = "enter" },
@@ -45,7 +46,7 @@ return {
 	},
 	{
 		"mini.pairs",
-		event = "InsertEnter",
+		event = { "InsertEnter", "CmdlineEnter" },
 		after = function()
 			local opts = {
 				modes = { insert = true, command = true, terminal = false },

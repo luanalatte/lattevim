@@ -106,7 +106,7 @@ return {
 			map("<leader>fr", Snacks.picker.recent, "Recent files")
 
 			-- Git
-			map("<leader>gs", Snacks.picker.git_status, "Status")
+			map("<leader>gg", Snacks.picker.git_status, "Status")
 			map("<leader>gd", Snacks.picker.git_diff, "Diff (hunks)")
 			map("<leader>gb", Snacks.git.blame_line, "Blame line")
 			map("<leader>gB", Snacks.gitbrowse.open, "Browse on remote", { "n", "x" })
@@ -124,7 +124,7 @@ return {
 
 			Snacks.toggle
 				.new({
-					name = "Session autosave",
+					name = "session autosave",
 					get = sessions.is_active,
 					set = sessions.set_active,
 				})
@@ -134,7 +134,7 @@ return {
 
 			Snacks.toggle
 				.new({
-					name = "Autoformat (global)",
+					name = "autoformat (global)",
 					get = function()
 						return vim.g.autoformat ~= false
 					end,
@@ -146,7 +146,7 @@ return {
 
 			Snacks.toggle
 				.new({
-					name = "Autoformat (buffer)",
+					name = "autoformat (buffer)",
 					get = function()
 						return format.enabled(0)
 					end,
