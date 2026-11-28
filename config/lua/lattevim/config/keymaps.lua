@@ -1,8 +1,6 @@
 -- set space as leader
 vim.g.mapleader = " "
-
-local nx = { "n", "x" }
-local ni = { "n", "i" }
+vim.g.maplocalleader = "\\"
 
 local map = vim.keymap.set
 
@@ -11,12 +9,7 @@ map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
 map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 map("n", "[b", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
 map("n", "]b", "<cmd>bnext<cr>", { desc = "Next Buffer" })
-map("n", "<leader>bd", function()
-	Snacks.bufdelete()
-end, { desc = "Delete Buffer" })
-map("n", "<leader>bo", function()
-	Snacks.bufdelete.other()
-end, { desc = "Delete Other Buffers" })
+-- Delete buffer and delete other buffers are handled by Snacks
 
 -- Windows
 map("n", "<leader>ws", "<C-W>s", { desc = "Split Window", remap = true })
@@ -44,6 +37,7 @@ map("n", "<C-S-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease Window 
 map("n", "<C-S-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase Window Width" })
 
 -- File
+map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
 map("n", "<C-s>", "<cmd>w<cr>", { desc = "Save File" })
 map({ "i", "x", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 
@@ -64,12 +58,18 @@ map("i", "<A-Up>", "<esc><cmd>m .-2<cr>==gi", { desc = "Move Up" })
 map("v", "<A-Down>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "Move Down" })
 map("v", "<A-Up>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move Up" })
 
+-- Clear search on escape
+-- map({ "n", "i", "s" }, "<esc>", function()
+-- 	vim.cmd("noh")
+-- 	return "<esc>"
+-- end, { desc = "Escape and Clear hlsearch" })
+
 -- Better Indenting
-map(nx, "<", "<gv")
-map(nx, ">", ">gv")
+map({ "n", "x" }, "<", "<gv")
+map({ "n", "x" }, ">", ">gv")
 
 -- Commenting
-map(ni, "<C-/>", "<cmd>normal gcc<cr>", { desc = "Toggle Comment" })
+map({ "n", "i" }, "<C-/>", "<cmd>normal gcc<cr>", { desc = "Toggle Comment" })
 map("v", "<C-/>", "<cmd>normal gc<cr>", { desc = "Toggle Comment" })
 
 -- Code Diagnostics

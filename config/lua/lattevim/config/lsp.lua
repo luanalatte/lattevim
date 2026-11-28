@@ -21,14 +21,24 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(ev)
 		vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
 
-		local function map(mode, lhs, rhs, desc)
-			vim.keymap.set(mode, lhs, rhs, { buffer = ev.buf, desc = desc })
+		local function map(lhs, rhs, desc, mode)
+			vim.keymap.set(mode or "n", lhs, rhs, { buffer = ev.buf, desc = desc })
 		end
 
-		map("n", "gd", vim.lsp.buf.definition, "Goto Definition")
-		map("n", "gr", vim.lsp.buf.references, "References")
-		map("n", "<leader>cr", vim.lsp.buf.rename, "Rename")
-		map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Code Action")
+		local function picker(name, _opts)
+			return function()
+				Snacks.picker[name](_opts)
+			end
+		end
+
+		map("gd", picker("lsp_definitions"), "Goto definition")
+		map("gr", picker("lsp_references"), "References")
+		map("gI", picker("lsp_implementations"), "Goto implementation")
+		map("gy", picker("lsp_type_definitions"), "Goto type definition")
+		map("<leader>ss", picker("lsp_symbols"), "LSP symbols")
+
+		map("<leader>ca", vim.lsp.buf.code_action, "Code action", { "n", "x" })
+		map("<leader>cr", vim.lsp.buf.rename, "Rename")
 	end,
 })
 

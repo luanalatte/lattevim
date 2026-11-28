@@ -1,29 +1,8 @@
 return {
-	{ "nui.nvim" },
-	{
-		"noice.nvim",
-		event = "DeferredUIEnter",
-		before = function()
-			require("lz.n").trigger_load("nui.nvim")
-		end,
-		after = function()
-			require("noice").setup({
-				cmdline = {
-					enabled = true,
-					view = "cmdline_popup",
-				},
-				presets = {
-					-- bottom_search = true,
-					command_palette = true,
-					long_message_to_split = true,
-					lsp_doc_border = true,
-				},
-			})
-		end,
-	},
 	{
 		"mini.icons",
 		beforeAll = function()
+			---@diagnostic disable-next-line: duplicate-set-field
 			package.preload["nvim-web-devicons"] = function()
 				require("mini.icons").mock_nvim_web_devicons()
 				return package.loaded["nvim-web-devicons"]
@@ -57,6 +36,7 @@ return {
 					close_command = function(n)
 						Snacks.bufdelete(n)
 					end,
+					---@diagnostic disable-next-line: assign-type-mismatch
 					right_mouse_command = false,
 					middle_mouse_command = "bdelete! %d",
 					show_buffer_close_icons = false,
@@ -99,7 +79,7 @@ return {
 					{ "<leader>c", group = "code" },
 					{ "<leader>f", group = "file/find" },
 					{ "<leader>g", group = "git" },
-					{ "<leader>gh", group = "hunks" },
+					{ "<leader>s", group = "search" },
 					{ "<leader>u", group = "ui" },
 					{ "<leader>q", group = "quit/session" },
 					{ "<leader>w", group = "windows" },

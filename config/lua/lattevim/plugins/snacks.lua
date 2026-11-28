@@ -1,13 +1,8 @@
-local function pick(name, _opts)
-	return function()
-		Snacks.picker[name](_opts)
-	end
-end
-
 return {
 	{
 		"snacks.nvim",
 		lazy = false,
+		priority = 900,
 		after = function()
 			---@type snacks.Config
 			local opts = {
@@ -15,14 +10,7 @@ return {
 				explorer = { enabled = true },
 				indent = { enabled = true },
 				notifier = { enabled = true },
-				statuscolumn = {
-					enabled = true,
-					left = { "mark", "sign" },
-					fold = { "fold", "git" },
-					folds = { open = false, git_hl = false },
-					git = { patterns = { "GitSign", "MiniDiff" } },
-					refresh = 50,
-				},
+				statuscolumn = { enabled = true },
 				dashboard = {
 					enabled = true,
 					preset = {
@@ -93,24 +81,35 @@ return {
 
 			require("snacks").setup(opts)
 
+			local function map(lhs, rhs, desc, mode)
+				vim.keymap.set(mode or "n", lhs, rhs, { desc = desc })
+			end
+
+			-- Misc
+			map("<leader>e", Snacks.explorer.open, "File Explorer")
+			map("<leader>:", Snacks.picker.command_history, "Command history")
+			map("<leader>n", Snacks.notifier.show_history, "Notification history")
+			map("<c-`>", Snacks.terminal.toggle, "Terminal", { "n", "t" })
+
+			-- Find files
+			map("<leader><space>", Snacks.picker.files, "Find files")
+			map("<leader>/", Snacks.picker.grep, "Grep files")
+			map("<leader>ff", Snacks.picker.files, "Find files")
+			map("<leader>fg", Snacks.picker.git_files, "Find git files")
+			map("<leader>fr", Snacks.picker.recent, "Recent files")
+
+			-- Git
+			map("<leader>gs", Snacks.picker.git_status, "Status")
+			map("<leader>gd", Snacks.picker.git_diff, "Diff (hunks)")
+
+			-- Buffers
+			map("<leader>bd", Snacks.bufdelete.delete, "Delete Buffer")
+			map("<leader>bo", Snacks.bufdelete.other, "Delete other buffers")
+
+			-- Toggles (for which-key)
 			Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")
 			Snacks.toggle.option("relativenumber", { name = "Relative Number" }):map("<leader>uL")
 			Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
 		end,
-		keys = {
-			{ "<leader><space>", pick("files"), desc = "Find files" },
-			{ "<leader>/", pick("grep"), desc = "Grep files" },
-			{
-				"<leader>e",
-				function()
-					Snacks.explorer()
-				end,
-				desc = "File explorer",
-			},
-			{ "<leader>ff", pick("files"), desc = "Find files" },
-			{ "<leader>fg", pick("git_files"), desc = "Find git files" },
-			{ "<leader>fr", pick("recent"), desc = "Recent files" },
-			{ "<leader>n", pick("notifications"), desc = "Notification History" },
-		},
 	},
 }

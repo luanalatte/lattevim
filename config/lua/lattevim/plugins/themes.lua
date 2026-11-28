@@ -14,8 +14,10 @@ return {
 				term_colors = false,
 				integrations = {
 					-- keep-sorted start
+					blink_cmp = true,
 					gitsigns = true,
-					noice = true,
+					mini = true,
+					-- noice = true,
 					snacks = true,
 					which_key = true,
 					-- keep-sorted end
