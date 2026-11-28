@@ -14,7 +14,7 @@ local function load()
 		local name = vim.fn.fnamemodify(path, ":t:r")
 		if name ~= "init" then
 			local spec = require("lattevim.langs." .. name)
-			if spec["enabled"] or true then
+			if spec["enabled"] ~= false then
 				for key in pairs(cache) do
 					cache[key] = vim.tbl_deep_extend("force", cache[key], spec[key] or {})
 				end
