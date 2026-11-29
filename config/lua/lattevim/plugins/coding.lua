@@ -115,6 +115,9 @@ return {
 					lsp_format = "fallback",
 				},
 				formatters = {
+					["pint"] = {
+						append_args = { "--parallel" },
+					},
 					["keep-sorted"] = {
 						command = "keep-sorted",
 						stdin = true,

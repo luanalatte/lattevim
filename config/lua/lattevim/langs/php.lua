@@ -7,6 +7,6 @@ return {
 		blade = { "blade-formatter" },
 	},
 	linters_by_ft = {
-		php = { "phpcs" },
+		php = { "phpstan" },
 	},
 }
