@@ -14,11 +14,13 @@ return {
 	{
 		"blink.cmp",
 		event = { "InsertEnter", "CmdlineEnter" },
-		priority = 60, -- Make it load before mini.pairs so <cr> maps to mini.pairs properly
+		before = function()
+			-- ensure mini.pairs has set up its <CR> mapping before blink captures the fallback
+			require("lz.n").trigger_load("mini.pairs")
+		end,
 		after = function()
 			require("blink.cmp").setup({
 				keymap = { preset = "enter" },
-
 				completion = {
 					accept = { auto_brackets = { enabled = true } },
 					menu = { draw = { treesitter = { "lsp" } } },

@@ -76,9 +76,17 @@ return {
 				return #names > 0 and (" " .. table.concat(names, ",")) or ""
 			end
 
+			local function cond_file()
+				return not vim.tbl_contains({
+					"snacks_picker_input",
+					"snacks_picker_list",
+					"snacks_terminal",
+				}, vim.bo.filetype)
+			end
+
 			require("lualine").setup({
 				options = {
-					globalstatus = vim.o.laststatus == 3,
+					globalstatus = true,
 					component_separators = "",
 					section_separators = { left = "", right = "" },
 					disabled_filetypes = { statusline = { "snacks_dashboard" } },
@@ -87,8 +95,19 @@ return {
 					lualine_a = { "mode" },
 					lualine_b = { "branch" },
 					lualine_c = {
-						{ "filetype", icon_only = true, separator = "", padding = { left = 1, right = 0 } },
-						{ "filename", path = 1, symbols = { modified = "●", readonly = "" } },
+						{
+							"filetype",
+							cond = cond_file,
+							icon_only = true,
+							separator = "",
+							padding = { left = 1, right = 0 },
+						},
+						{
+							"filename",
+							cond = cond_file,
+							path = 1,
+							symbols = { modified = "●", readonly = "" },
+						},
 					},
 					lualine_x = {
 						lsp_names,
