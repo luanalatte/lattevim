@@ -75,7 +75,8 @@ wrapNeovim {
     statix
 
     # php
-    phpactor
+    # phpactor
+    phpantom-lsp
     phpPackages.php-codesniffer
     phpPackages.php-cs-fixer
     blade-formatter
