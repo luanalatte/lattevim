@@ -77,8 +77,8 @@ wrapNeovim {
     # php
     # phpactor
     phpantom-lsp
-    phpPackages.php-codesniffer
-    phpPackages.php-cs-fixer
-    blade-formatter
+    # phpPackages.php-codesniffer
+    # phpPackages.php-cs-fixer
+    # blade-formatter
   ];
 }
