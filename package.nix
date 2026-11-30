@@ -1,5 +1,21 @@
 {
-  pkgs,
+  # path
+  keep-sorted,
+  wl-clipboard,
+  ripgrep, # required by snacks
+  fd, # required by snacks
+  git, # snacks git pickers and gitsigns
+
+  #nix
+  nixd,
+  nixfmt,
+  statix,
+
+  # php
+  phpantom-lsp,
+
+  # neovim
+  vimPlugins,
   wrapNeovim,
 }:
 
@@ -7,9 +23,7 @@ wrapNeovim {
   pname = "lattevim";
   userConfig = ./config;
 
-  basePackage = pkgs.neovim-unwrapped;
-
-  startPlugins = with pkgs.vimPlugins; [
+  startPlugins = with vimPlugins; [
     lz-n
     nvim-lspconfig
     (nvim-treesitter.withPlugins (
@@ -44,7 +58,7 @@ wrapNeovim {
     ))
   ];
 
-  optPlugins = with pkgs.vimPlugins; [
+  optPlugins = with vimPlugins; [
     # keep-sorted start
     blink-cmp
     bufferline-nvim
@@ -62,7 +76,7 @@ wrapNeovim {
     # keep-sorted end
   ];
 
-  extraPackages = with pkgs; [
+  extraPackages = [
     keep-sorted
     wl-clipboard
     ripgrep # required by snacks

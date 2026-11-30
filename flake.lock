@@ -33,10 +33,27 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
       }
     },
+    "nixpkgs-master": {
+      "locked": {
+        "lastModified": 1796055324,
+        "narHash": "sha256-feZZ4uc/3TNzJ5WY+khRW/s2o40SKHLHaJVc959vH6I=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e6f444488610bc9ba69ddf0c3101db197aae92bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "master",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "gift-wrap": "gift-wrap",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "nixpkgs-master": "nixpkgs-master"
       }
     }
   },
