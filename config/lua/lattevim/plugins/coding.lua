@@ -20,7 +20,21 @@ return {
 		end,
 		after = function()
 			require("blink.cmp").setup({
-				keymap = { preset = "enter" },
+				keymap = {
+					preset = "enter",
+					["<CR>"] = {
+						"accept",
+						function()
+							local ok, mp = pcall(require, "mini.pairs")
+							if not ok then
+								return false
+							end
+							vim.api.nvim_feedkeys(mp.cr(), "n", false)
+							return true
+						end,
+						"fallback",
+					},
+				},
 				completion = {
 					accept = { auto_brackets = { enabled = true } },
 					menu = { draw = { treesitter = { "lsp" } } },
