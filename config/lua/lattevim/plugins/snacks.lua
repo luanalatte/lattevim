@@ -120,6 +120,18 @@ return {
 			Snacks.toggle.option("relativenumber", { name = "Relative Number" }):map("<leader>uL")
 			Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
 
+			Snacks.toggle
+				.new({
+					name = "LSP colors",
+					get = function()
+						return vim.lsp.document_color.is_enabled()
+					end,
+					set = function(state)
+						vim.lsp.document_color.enable(state)
+					end,
+				})
+				:map("<leader>uc")
+
 			local sessions = require("lattevim.config.sessions")
 
 			Snacks.toggle
@@ -142,7 +154,7 @@ return {
 						vim.g.autoformat = state
 					end,
 				})
-				:map("<leader>uf")
+				:map("<leader>uF")
 
 			Snacks.toggle
 				.new({
@@ -154,7 +166,7 @@ return {
 						vim.b.autoformat = state
 					end,
 				})
-				:map("<leader>uF")
+				:map("<leader>uf")
 		end,
 	},
 }

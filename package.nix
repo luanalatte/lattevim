@@ -5,13 +5,16 @@
   ripgrep, # required by snacks
   fd, # required by snacks
   git, # snacks git pickers and gitsigns
-
-  #nix
+  prettierd,
+  vscode-langservers-extracted,
+  emmet-language-server,
+  tailwindcss-language-server,
+  typescript-language-server,
+  typescript,
+  eslint_d,
   nixd,
   nixfmt,
   statix,
-
-  # php
   phpantom-lsp,
 
   # neovim
@@ -82,6 +85,17 @@ wrapNeovim {
     ripgrep # required by snacks
     fd # required by snacks
     git # snacks git pickers and gitsigns
+    prettierd
+
+    # html / css
+    vscode-langservers-extracted
+    emmet-language-server
+    tailwindcss-language-server
+
+    # js / ts
+    typescript-language-server
+    typescript
+    eslint_d
 
     # nix
     nixd

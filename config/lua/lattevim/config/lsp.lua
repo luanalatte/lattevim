@@ -2,6 +2,9 @@ vim.lsp.config("*", {
 	root_markers = { ".git" },
 })
 
+-- disabled by default, can be toggled via snacks/which-key
+vim.lsp.document_color.enable(false)
+
 local severity = vim.diagnostic.severity
 vim.diagnostic.config({
 	virtual_text = { prefix = "●" },
