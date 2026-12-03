@@ -1,4 +1,5 @@
 return {
+	{ "SchemaStore.nvim" }, -- used by LSPs for json and yaml
 	{
 		"lazydev.nvim",
 		ft = "lua",

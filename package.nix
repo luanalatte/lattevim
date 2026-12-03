@@ -16,6 +16,8 @@
   nixfmt,
   statix,
   phpantom-lsp,
+  taplo,
+  yaml-language-server,
 
   # neovim
   vimPlugins,
@@ -63,6 +65,7 @@ wrapNeovim {
 
   optPlugins = with vimPlugins; [
     # keep-sorted start
+    SchemaStore-nvim
     blink-cmp
     bufferline-nvim
     catppuccin-nvim
@@ -108,5 +111,8 @@ wrapNeovim {
     # phpPackages.php-codesniffer
     # phpPackages.php-cs-fixer
     # blade-formatter
+
+    taplo # toml
+    yaml-language-server # yaml
   ];
 }
