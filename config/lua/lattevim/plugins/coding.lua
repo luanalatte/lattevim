@@ -132,12 +132,7 @@ return {
 				},
 				formatters = {
 					["pint"] = {
-						append_args = { "--parallel" },
-					},
-					["keep-sorted"] = {
-						command = "keep-sorted",
-						stdin = true,
-						args = { "-" },
+						prepend_args = { "--parallel" },
 					},
 				},
 				formatters_by_ft = vim.tbl_deep_extend(
