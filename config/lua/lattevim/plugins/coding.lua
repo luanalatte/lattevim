@@ -119,6 +119,28 @@ return {
 		end,
 	},
 	{
+		"ts-autotag.nvim",
+		lazy = false,
+		after = function()
+			require("ts-autotag").setup({
+				auto_rename = { enabled = true },
+				filetypes = {
+					-- keep-sorted start
+					"blade",
+					"html",
+					"javascript",
+					"javascriptreact",
+					"php",
+					"templ",
+					"typescript",
+					"typescriptreact",
+					"xml",
+					-- keep-sorted end
+				},
+			})
+		end,
+	},
+	{
 		"conform.nvim",
 		event = "BufWritePre",
 		cmd = "ConformInfo",

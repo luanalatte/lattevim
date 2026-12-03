@@ -78,6 +78,7 @@ wrapNeovim {
     mini-surround
     nvim-lint
     snacks-nvim
+    ts-autotag-nvim
     which-key-nvim
     # keep-sorted end
   ];
